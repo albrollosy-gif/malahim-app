@@ -1944,7 +1944,7 @@ function mvRow(m, refresh){
         (m.kind === 'sweets' || m.kind === 'offcut') && m.in_weight === false && !m.source_offcut_id && !m.is_return && m.carcass_id ? h('span', {class:'tag info'}, 'برّه الوزن') : null,
         m.status === 'void' ? h('span', {class:'tag'}, 'ملغاة') : null),
       h('div', {class:'small muted'}, uName(m.created_by), ' · ', dt(m.created_at),
-        m.updated_at ? ' · عُدّلت' : '', m.void_reason ? ' · ' + m.void_reason : '', m.note ? ' · ' + m.note : '')),
+        m.last_edit_reason ? ' · عُدّلت (' + m.last_edit_reason + ')' : '', m.void_reason ? ' · ' + m.void_reason : '', m.note ? ' · ' + m.note : '')),
     h('div', {style:'text-align:left'},
       h('div', {style:'font-weight:700'}, wtxt),
       Number(m.amount) !== 0 ? h('div', {class:'small'}, sar(m.amount), m.unit_price != null && m.kind !== 'count_adj' ? h('span', {class:'muted'}, ' (' + fmt(m.unit_price) + '/كجم)') : '') : null,
