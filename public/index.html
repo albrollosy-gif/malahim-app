@@ -1092,6 +1092,7 @@ async function viewExceptions(_, q){
   fill($main(),
     h('div', {class:'row', style:'margin-bottom:6px'}, h('button', {class:'btn sm sec', onclick: () => go('day?d=' + day)}, '→ اليومية'), h('div', {class:'grow'}), dIn),
     h('h2', {}, 'الاستثناءات — ', bName(branch)),
+    isTrialDay(day) ? h('div', {class:'alert warn small'}, '🧪 اليوم ده من فترة التجربة (قبل ', glTxt(), ').') : null,
     h('div', {class:'alert ' + (pending ? 'warn' : 'ok')}, pending ? pending + ' محتاج مراجعة' : '✔ كله اتراجع', appr ? ' · اليوم معتمد (التصحيح من "تصحيح يوم مقفول")' : ''),
     sorted.length ? sorted.map(x => { const rv = R.get(x.key), fx = fixes(x);
       return h('div', {class:'card exc ' + x.level + (rv ? ' done' : '')},
@@ -1102,6 +1103,19 @@ async function viewExceptions(_, q){
         rv ? h('div', {class:'small', style:'color:var(--ok);margin-top:4px'}, '✔ راجعه ', uName(rv.reviewed_by), rv.responsible ? ' · المسؤول: ' + uName(rv.responsible) : '', rv.note ? ' · ' + rv.note : '') : null,
         h('div', {class:'row wrap', style:'gap:6px;margin-top:8px'}, fx, h('button', {class:'btn sm ' + (rv ? 'ghost' : 'sec'), onclick: () => review(x)}, rv ? 'تعديل المراجعة' : '✔ راجعته')));
     }) : h('div', {class:'empty card'}, 'مفيش استثناءات في اليوم ده 👌'));
+}
+
+/* ===================== v13: بداية التشغيل الفعلي ===================== */
+// قبل التاريخ ده = فترة تجربة: البيانات موجودة، بس التقارير بتبدأ من التاريخ ده لوحدها وبتعلّم أي حاجة قبله.
+const goLive = () => { const v = S.settings && S.settings.go_live_date; return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null; };
+const isTrialDay = (d) => !!goLive() && !!d && d < goLive();
+const glTxt = () => dOnly(goLive() + 'T12:00:00+03:00');
+const trialTag = () => h('span', {class:'tag warn', style:'margin-inline-start:4px'}, '🧪 تجربة');
+function trialNote(from, onFix){
+  const g = goLive();
+  if (!g || !from || from >= g) return null;
+  return h('div', {class:'alert warn'}, '🧪 الفترة دي فيها أيام من فترة التجربة (قبل ', glTxt(), ') — الأرقام دي مش للاعتماد.',
+    onFix ? h('button', {class:'btn sm sec', style:'margin-inline-start:8px', onclick: onFix}, 'ابدأ من ' + glTxt()) : null);
 }
 
 /* ===================== v12: البيع على العجل الغلط (مطابقة فروقات الجرد) ===================== */
@@ -2156,7 +2170,7 @@ async function viewCarcass(id){
     h('div', {class:'card'},
       h('div', {class:'row'},
         h('div', {class:'grow'},
-          h('div', {class:'code', style:'font-size:24px'}, cMark(c), c.code),
+          h('div', {class:'code', style:'font-size:24px'}, cMark(c), c.code, goLive() && (c.received_at || '') < dayStart(goLive()) ? trialTag() : null),
           h('div', {class:'muted small'}, kindLabel(c), ' · ', bName(c.branch_id), c.origin_branch_id !== c.branch_id ? ' (أصلها ' + bName(c.origin_branch_id) + ')' : '', c.with_head ? ' · بالرأس' : ' · من غير رأس'),
           c.parent_id ? h('div', {class:'small', style:'margin-top:4px'}, h('span', {class:'tag info', style:'cursor:pointer', onclick: () => go('carcass/' + c.parent_id)}, '⇄ جزء من ' + (c.parent_code || ''))) : null,
           Number(c.pending_offcuts) ? h('div', {style:'margin-top:4px'}, h('span', {class:'tag warn', style:'cursor:pointer', onclick: () => go('sale?t=sweets')}, '🦴 في قايمة الخوارج: ' + c.pending_offcuts)) : null),
@@ -3952,6 +3966,7 @@ async function viewDash(_, q){
       fromRep ? h('button', {class:'btn sm sec', style:'margin-bottom:8px', onclick: () => go('reports')}, '→ التقارير') : null,
       h('div', {class:'row', style:'margin-bottom:10px'}, h('h2', {class:'grow', style:'margin:0'}, fromRep ? 'التقرير اليومي' : 'لوحة التحكم'),
         h('input', {class:'i', type:'date', value: day, style:'width:auto;min-height:42px;padding:6px 10px', onchange: (e) => { day = e.target.value || todayR(); sessionStorage.setItem('dashDay', day); loading(); draw(); }})),
+      isTrialDay(day) ? h('div', {class:'alert warn'}, '🧪 اليوم ده من فترة التجربة (قبل ', glTxt(), ') — الأرقام مش للاعتماد.') : null,
       hero, sumEl, closeEl,
       A.missing ? h('div', {class:'alert warn'}, A.missing + ' عملية على ذبائح بدون سعر شراء — الربح ناقص لحد ما يتدخل السعر.') : null,
       over.length ? h('div', {class:'alert bad'}, 'تجاوز وزن في: ', over.map(c => c.code).join('، ')) : null,
@@ -4240,8 +4255,20 @@ async function viewSettings(){
         onclick: () => toggleColor(cc)}, h('span', {class:'cdot', 'data-c': cc.key}), ' ', cc.label, cc.active === false ? h('small', {}, 'موقوف') : null))),
       h('button', {class:'btn sec sm', style:'margin-top:8px', onclick: addColor}, '+ لون جديد')) : null));
   drawId();
+  const glIn = h('input', {class:'i', type:'date', value: goLive() || '', style:'width:auto;min-height:42px;padding:6px 10px'});
+  const glBox = h('div', {class:'card'},
+    h('b', {}, '📅 بداية التشغيل الفعلي'),
+    h('div', {class:'row', style:'gap:8px;margin:10px 0 6px'}, glIn,
+      h('button', {class:'btn sm', onclick: async () => {
+        const v = glIn.value || null;
+        if (v === goLive()) return;
+        if (!await confirmBox('بداية التشغيل', v ? 'التقارير هتبدأ من ' + dOnly(v + 'T12:00:00+03:00') + '، وأي يوم قبله هيتعلّم "فترة تجربة". البيانات نفسها مش هتتمسح.' : 'هتشيل بداية التشغيل والتقارير ترجع زي الأول.', 'حفظ')) return;
+        await setSetting('go_live_date', v); sessionStorage.removeItem('rTrial'); sessionStorage.removeItem('rFrom');
+      }}, 'حفظ')),
+    h('div', {class:'small muted'}, 'اللي قبل التاريخ ده فترة تجربة: البيانات موجودة ومش بتتمسح، بس التقارير بتبدأ من التاريخ ده لوحدها، وأي يوم أو عجل قبله بيتعلّم 🧪. تقدر تفتح فترة التجربة لو اخترت تاريخ قبله في التقرير.'));
   fill($main(),
     h('h2', {}, 'الإعدادات'),
+    glBox,
     idBox,
     h('h3', {}, 'المستخدمين'),
     h('div', {class:'card list'}, users.map(u => h('div', {class:'it', onclick: () => editUser(u)},
@@ -4868,11 +4895,15 @@ async function viewReports(_, q){
   const meta = REPORTS.find(x => x[0] === r);
   const t = todayR();
   let from = sessionStorage.getItem('rFrom') || t.slice(0, 8) + '01', to = sessionStorage.getItem('rTo') || t;
+  const GL = goLive();
+  // من غير ما المدير يختار تاريخ قبلها بنفسه: الفترة بتبدأ من بداية التشغيل
+  if (GL && from < GL && to >= GL && sessionStorage.getItem('rTrial') !== '1') from = GL;
   let group = sessionStorage.getItem('rGroup') || 'day';
   let kindF = sessionStorage.getItem('rKind') || 'all', statusF = sessionStorage.getItem('rStatus') || 'all';
   let SC = Number(sessionStorage.getItem('scope') || 0);
   const out = h('div');
   const fIn = h('input', {class:'i', type:'date', value: from}), tIn = h('input', {class:'i', type:'date', value: to});
+  fIn.addEventListener('change', () => { if (GL && fIn.value && fIn.value < GL) sessionStorage.setItem('rTrial', '1'); else sessionStorage.removeItem('rTrial'); });
   const run = async () => {
     from = fIn.value; to = tIn.value;
     if (!from || !to || from > to) return toast('الفترة غير صحيحة', 'bad');
@@ -4886,6 +4917,8 @@ async function viewReports(_, q){
       else if (r === 'carc') await runCarcReport(out, from, to, SC, kindF, statusF);
       else if (r === 'sess') await runSessions(out, from, to, SC);
       else if (r === 'tr') await runTransfersReport(out, from, to, SC);
+      const tn = trialNote(from, () => { fIn.value = GL; sessionStorage.removeItem('rTrial'); run(); });
+      if (tn) out.prepend(tn);
     } catch (e) { fill(out, h('div', {class:'alert bad'}, e.message || String(e))); }
   };
   const runOps = async () => {
@@ -4937,7 +4970,10 @@ async function viewReports(_, q){
             'التكلفة': m.cogs, 'الموظف': uName(m.created_by), 'تجاوز': m.over_limit ? 'نعم' : '', 'ملاحظة': m.note || ''}))},
           {name:'اليومية', rows: ent.map(e => ({'التاريخ': e.day, 'الملحمة': bName(e.branch_id), 'النوع': CE[e.kind], 'البيان': e.description || '', 'العميل': e.customer_name || '', 'المبلغ': Number(e.amount), 'بواسطة': uName(e.created_by)}))}])}, 'تصدير Excel')));
   };
-  const quick = (l, f, t2) => h('button', {class:'btn sm sec', onclick: () => { fIn.value = f; tIn.value = t2; run(); }}, l);
+  const quick = (l, f, t2) => h('button', {class:'btn sm sec', onclick: () => {
+    if (GL && f < GL && t2 >= GL) { f = GL; sessionStorage.removeItem('rTrial'); }
+    else if (GL && f < GL) sessionStorage.setItem('rTrial', '1'); else sessionStorage.removeItem('rTrial');
+    fIn.value = f; tIn.value = t2; run(); }}, l);
   const groupSel = h('select', {class:'i', onchange: (e) => { group = e.target.value; run(); }},
     [['day','يومي'], ['week','أسبوعي'], ['month','شهري'], ['branch','حسب الملحمة'], ['employee','حسب الموظف'], ['carcass','حسب الذبيحة'], ['kind','عجول / أغنام'], ['breed','حسب النوع (تيس، سواكني…)'], ['product','حسب الصنف'], ['pay','حسب طريقة الدفع']]
       .map(([v, l]) => h('option', {value:v, selected: v === group}, l)));
@@ -4946,7 +4982,8 @@ async function viewReports(_, q){
     h('h2', {}, meta[1], ' ', meta[2]),
     h('div', {class:'card'},
       h('div', {class:'row wrap', style:'margin-bottom:10px;gap:6px'}, quick('اليوم', t, t), quick('آخر 7 أيام', addDays(t, -6), t), quick('هذا الشهر', t.slice(0, 8) + '01', t),
-        quick('الشهر الماضي', addDays(t.slice(0, 8) + '01', -1).slice(0, 8) + '01', addDays(t.slice(0, 8) + '01', -1))),
+        quick('الشهر الماضي', addDays(t.slice(0, 8) + '01', -1).slice(0, 8) + '01', addDays(t.slice(0, 8) + '01', -1)),
+        GL && GL <= t ? quick('من بداية التشغيل', GL, t) : null),
       h('div', {class:'grid2'}, field(r === 'carc' ? 'دخلت من' : 'من', fIn), field('إلى', tIn)),
       field('الملحمة', seg(scopeOpts(), SC, v => { SC = v; run(); })),
       r === 'ops' ? field('التجميع', groupSel) : null,
@@ -5049,6 +5086,17 @@ async function runCarcReport(out, from, to, SC, kindF, statusF){
     if (statusF !== 'all') qy = qy.eq('status', statusF);
     return qy;
   });
+  const GL = goLive();
+  if (GL && from === GL){
+    // العجول اللي دخلت في فترة التجربة ولسه فيها لحم (أو خلصت بعد بداية التشغيل) = رصيد أول المدة
+    const base = () => { let qy = sb.from('v_carcass_profit').select('*').lt('received_at', dayStart(GL)).order('received_at');
+      if (SC) qy = qy.eq('branch_id', SC); if (kindF !== 'all') qy = qy.eq('kind', kindF); return qy; };
+    const carried = [];
+    if (statusF !== 'closed') carried.push(...await fetchAll(() => base().eq('status', 'active')));
+    if (statusF !== 'active') carried.push(...await fetchAll(() => base().eq('status', 'closed').gte('closed_at', dayStart(GL))));
+    carried.forEach(c => c._trial = true);
+    rows.unshift(...carried.filter(c => !rows.some(r => r.id === c.id)));
+  }
   const P = (c) => Number(c.status === 'closed' ? c.final_profit : c.profit_to_date);
   const cost = (c) => Number(c.net_cost ?? c.total_cost);
   let sw = {by: new Map()};
@@ -5056,7 +5104,7 @@ async function runCarcReport(out, from, to, SC, kindF, statusF){
   const AV = (c) => (sw.by.get(c.id) || {}).value || 0;
   const PA = (c) => P(c) + AV(c);
   const avgKg = (c) => Number(c.meat_kg) > 0 ? Number(c.meat_rev) / Number(c.meat_kg) : null;
-  const map = (c) => ({'الذبيحة': c.code, 'النوع': kindLabel(c), 'الملحمة': bName(c.branch_id), 'جزء من': c.parent_code || '', 'الدخول': dOnly(c.received_at),
+  const map = (c) => ({'الذبيحة': c.code, 'من فترة التجربة': c._trial ? 'نعم' : '', 'النوع': kindLabel(c), 'الملحمة': bName(c.branch_id), 'جزء من': c.parent_code || '', 'الدخول': dOnly(c.received_at),
     'الحالة': c.status === 'closed' ? 'منتهية' : 'موجودة', 'الانتهاء': c.closed_at ? dOnly(c.closed_at) : '', 'الأيام': c.days_on_sale,
     'الوزن الأصلي': Number(c.original_weight), 'المتبقي': c.status === 'closed' ? 0 : Number(c.remaining_kg), 'لحم كجم': Number(c.meat_kg),
     'متوسط كيلو اللحم': avgKg(c) == null ? null : round(avgKg(c)), 'حلويات وخوارج كجم': Number(c.sweets_kg) + Number(c.offcut_kg),
@@ -5079,7 +5127,7 @@ async function runCarcReport(out, from, to, SC, kindF, statusF){
   const withC = rows.filter(c => c.total_cost != null);
   const table = rows.length ? h('div', {class:'tw'}, h('table', {class:'t'}, h('tr', {}, head.map(x => h('th', {}, x))),
     data.map((r, i) => h('tr', {style:'cursor:pointer', onclick: () => go('cdetail/' + rows[i].id)}, head.map((k, j) =>
-      h('td', {class: j > 2 ? 'n' : ''}, j === 0 ? h('span', {}, h('b', {}, r[k]), h('div', {class:'small muted'}, r['النوع'], SC ? '' : ' · ' + r['الملحمة'].replace('ملحمة ', ''), r['جزء من'] ? ' · جزء من ' + r['جزء من'] : ''))
+      h('td', {class: j > 2 ? 'n' : ''}, j === 0 ? h('span', {}, h('b', {}, r[k]), rows[i]._trial ? trialTag() : null, h('div', {class:'small muted'}, r['النوع'], SC ? '' : ' · ' + r['الملحمة'].replace('ملحمة ', ''), r['جزء من'] ? ' · جزء من ' + r['جزء من'] : ''))
         : j === 2 ? h('span', {class:'tag ' + (r[k] === 'منتهية' ? '' : 'ok')}, r[k]) : j > 2 ? fmt(r[k]) : r[k])))),
     h('tr', {class:'tot'}, h('td', {}, 'الإجمالي (' + rows.length + ')'), h('td', {}), h('td', {}), h('td', {class:'n'}, fmt(tot(rows, c => c.original_weight))),
       h('td', {}), h('td', {}), h('td', {}),
@@ -5103,6 +5151,7 @@ async function runCarcReport(out, from, to, SC, kindF, statusF){
   };
   fill(out,
     noCost ? h('div', {class:'alert warn'}, noCost + ' ذبيحة من غير سعر شراء — تكلفتها وربحها فاضيين.') : null,
+    rows.some(c => c._trial) ? h('div', {class:'alert info small'}, '🧪 العجول المتعلّمة "تجربة" دخلت قبل بداية التشغيل (', glTxt(), ') وكان لسه فيها لحم — ربحها فيه جزء من فترة التجربة.') : null,
     h('div', {class:'grid3', style:'margin-bottom:10px'},
       kpi('عجول', calves.length + ' · ' + fmt(tot(calves, c => c.original_weight), 0) + ' كجم'), kpi('أغنام', sheep.length + ' · ' + fmt(tot(sheep, c => c.original_weight), 0) + ' كجم'),
       kpi('إجمالي الإيراد', sar(tot(rows, c => c.revenue))),
