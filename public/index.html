@@ -430,6 +430,31 @@ header.top .lg{width:40px;height:40px;border-radius:11px;flex:none;box-shadow:0 
 .tabs button.am.on{background:#ffd768;border-color:#d79a14;color:#4a3100}.tabs button.pm.on{background:#4a54b8;border-color:#4a54b8;color:#fff}
 @media(max-width:379px){header.top{gap:6px;padding-inline:10px}header.top .lg{width:35px;height:35px}header.top button{padding:0 9px}}
 .it.ses>span:not(.lic):not(.muted){max-width:112px;text-align:left;line-height:2}
+
+/* ===== فرق الجرد ===== */
+.gard{text-align:center;padding:16px 14px}
+.gard .gv{font-size:34px;font-weight:700;line-height:1.3}
+.gard .gs{font-size:15px;font-weight:600;margin-top:2px}
+.gard .gt{font-size:13.5px;color:var(--muted);margin-top:6px}
+.gard.ok{background:#e8f7ee;border-color:#a9dcbd}.gard.ok .gv{color:#0c5e37}
+.gard.warn{background:#fff6df;border-color:#f0d08a}.gard.warn .gv{color:#855000}
+.gard.bad{background:#fdebea;border-color:#f0b9b5}.gard.bad .gv{color:#a81a22}
+.gp{margin-top:12px;border-top:1.5px dashed rgba(60,30,20,.22);padding-top:8px;font-size:14px}
+.gp div{display:flex;justify-content:space-between;padding:3px 4px}.gp .e{font-weight:700;font-size:15px}
+.gw .c i.ok{background:#8fd0aa}.gw .c i.warn{background:#f0c25e}.gw .c i.bad{background:#dd6a64}
+.gw button.on .c i.ok{background:#1c8a51}.gw button.on .c i.warn{background:#d9920f}.gw button.on .c i.bad{background:#b51f29}
+.gtb{padding:2px 12px}
+.gr{display:grid;grid-template-columns:7px minmax(0,1fr) 54px 54px 58px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.gr>span,.gr>b{text-align:center;font-size:15px}.gr>b{font-size:16px}
+.gr .gn{font-size:14.5px;line-height:1.45}.gr .gn b{font-weight:600}.gr .gn small{color:var(--muted);margin-inline-start:6px}
+.gnt{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:5px;margin-top:-3px}.gnt .tag{font-size:12.5px;white-space:normal}
+.gtb>.gr:last-child,.gd .gr:last-child{border-bottom:0}
+.gh{cursor:default;padding:9px 0}.gh span,.gh .gn{font-size:12.5px!important;color:var(--muted);font-weight:600}
+.mok{color:var(--ok)}
+.gd summary{padding:11px 0;color:var(--ok);font-weight:700;cursor:pointer}
+.gl{display:flex;align-items:center;gap:12px;cursor:pointer;padding:11px 14px}
+.gl .gx{font-size:17px}.gl.ok .gx{color:var(--ok)}.gl.warn .gx{color:var(--warn)}.gl.bad .gx{color:var(--bad)}
+.gl.ok .lic{background:#d9f3e2;border-color:#a9dcbd}.gl.warn .lic{background:#ffefc8;border-color:#f0d08a}.gl.bad .lic{background:#fcdedb;border-color:#f0b9b5}
 </style>
 </head>
 <body>
@@ -449,7 +474,7 @@ const CONFIG = {
 /* ===================== أدوات عامة ===================== */
 const $app = document.getElementById('app');
 /* ===================== v14: أيقونات واحدة في البرنامج كله (Lucide، رخصة ISC) ===================== */
-const APP_V = 15;
+const APP_V = 16;
 const ICON = {"arrow-down-right":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","arrow-left-right":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","beef":"<path d=\"M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3\"/><path d=\"m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5\"/><circle cx=\"12.5\" cy=\"8.5\" r=\"2.5\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","bone":"<path d=\"M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z\"/>","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","calendar-clock":"<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>","calendar-days":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","circle-plus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","credit-card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/><path d=\"M6 14h2\"/>","delete":"<path d=\"M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z\"/><path d=\"m12 9 6 6\"/><path d=\"m18 9-6 6\"/>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","hash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","notebook-text":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M9.5 8h5\"/><path d=\"M9.5 12H16\"/><path d=\"M9.5 16H14\"/>","package-open":"<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z\"/>","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","percent":"<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","receipt-text":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","repeat-2":"<path d=\"m2 9 3-3 3 3\"/><path d=\"M13 18H7a2 2 0 0 1-2-2V6\"/><path d=\"m22 15-3 3-3-3\"/><path d=\"M11 6h6a2 2 0 0 1 2 2v10\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","scissors":"<circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M8.12 8.12 12 12\"/><path d=\"M20 4 8.12 15.88\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M14.8 14.8 20 20\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","shopping-basket":"<path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>","split":"<path d=\"M16 3h5v5\"/><path d=\"M8 3H3v5\"/><path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\"/><path d=\"m15 9 6-6\"/>","square-stop":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/>","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/>","star-off":"<path d=\"m10.344 4.688 1.181-2.393a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.237 3.152\"/><path d=\"m17.945 17.945.43 2.505a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a8 8 0 0 0 .4-.099\"/><path d=\"m2 2 20 20\"/>","store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","tags":"<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/><path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/><circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","undo-2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\"/>","user-round":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","users-round":"<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>","weight":"<circle cx=\"12\" cy=\"5\" r=\"3\"/><path d=\"M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z\"/>","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 const EMO = {"✔":"check","⚠":"triangle-alert","▶":"play","💵":"banknote","💳":"credit-card","📒":"notebook-text","🦴":"bone","🧾":"receipt-text","⏹":"lock","🤷":"circle-help","✅":"badge-check","🧪":"flask-conical","🥩":"beef","✏":"pencil","🫀":"heart","⇄":"arrow-left-right","🔒":"lock","↩":"undo-2","🛠":"wrench","📄":"file-text","🔢":"hash","⏳":"hourglass","🔔":"bell","👌":"circle-check","📋":"clipboard-list","🔀":"shuffle","⚖":"scale","📸":"camera","🧮":"calculator","📈":"trending-up","📅":"calendar-days","✂":"scissors","🐂":"ox","🐄":"cow","⛔":"ban","💡":"lightbulb","📊":"chart-column","🏪":"store","＋":"plus","✕":"x","🧺":"shopping-basket","➕":"circle-plus","⚙":"settings","👤":"user-round","🖨":"printer","💰":"coins","🎨":"palette","🔍":"search","🔁":"repeat-2","🕓":"history","🚨":"siren","☰":"menu","⌫":"delete","🚚":"truck","🐑":"ewe","☀":"sun","🌙":"moon"};
 const EMO_RE = new RegExp('(' + Object.keys(EMO).join('|') + ')\\uFE0F?', 'u');
@@ -1823,6 +1848,129 @@ function shortSplitCard(rows){
       '"اتغطى من الدرج" = الوردية قفلت بزيادة كاش، غالباً لحم اتباع من غير ما يتسجل. الباقي عجز حقيقي، مقيّم بمتوسط سعر بيع الوردية.'));
 }
 
+
+/* ===================== v16: فرق الجرد اليومي في شاشة واحدة ===================== */
+const bdayOf = (ts) => new Date(new Date(ts).getTime() - 36e5).toISOString().slice(0, 10);   // يوم الشغل: توقيت الرياض ناقص 4 ساعات
+// نفس حسبة التقرير اليومي: عجز − غلطة عدّ اتصلحت − متسجل على عجل تاني − اتغطى من زيادة الدرج = ناقص فعلاً
+async function gardDays(day, SC){
+  const from = addDays(day, -6);
+  const [mv, X] = await Promise.all([fetchMovements(from, day, SC), swapsForDays(from, day, SC)]);
+  const rows = shortSplit(mv, X), days = {};
+  for (let d = from; d <= day; d = addDays(d, 1)) days[d] = {short: 0, flipped: 0, swapped: 0, covKg: 0, realKg: 0, realV: 0, sold: sumBy(mv.filter(m => m.day === d && m.kind === 'meat_sale'), m => m.weight)};
+  rows.forEach(r => { const o = days[r.s.business_day]; if (o) ['short', 'flipped', 'swapped', 'covKg', 'realKg', 'realV'].forEach(k => { o[k] += r[k]; }); });
+  return {mv, X, days, T: days[day], sh: rows.filter(r => r.s.business_day === day)};
+}
+const GT = 0.0995;   // أقل من 100 جرام = فرق ميزان عادي
+const gardCls = (k) => k < 0.5 ? 'ok' : k < 2 ? 'warn' : 'bad';
+const gardTxt = (k) => k < 0.05 ? 'مظبوط' : 'ناقص ' + kg(Math.round(k * 10) / 10);
+// آخر يوم فيه وردية اتقفلت
+async function gardLastDay(SC){
+  let q = sb.from('shifts').select('business_day').eq('status', 'closed').order('business_day', {ascending:false}).limit(1); if (SC) q = q.eq('branch_id', SC);
+  const {data} = await q; return data && data[0] ? data[0].business_day : todayR();
+}
+async function viewGard(_, q){
+  if (!isMgr()) return go('sale');
+  loading(); S.liveRefresh = null;
+  const SC = Number(S.scope ?? sessionStorage.getItem('scope') ?? 0), day = (q && q.get('d')) || await gardLastDay(SC);
+  const pick = (d) => go('gard?d=' + d);
+  const G = await gardDays(day, SC), {X, T} = G;
+  const {data: sh0, error} = await (() => { let x = sb.from('shifts').select('*').eq('business_day', day).order('id'); if (SC) x = x.eq('branch_id', SC); return x; })(); if (error) throw error;
+  const shs = sh0 || [], sids = shs.map(s => s.id);
+  const nxt = sids.length ? (await sb.from('shifts').select('id,prev_shift_id,received_at').in('prev_shift_id', sids)).data || [] : [];
+  const cnt = sids.length ? (await sb.from('shift_counts').select('shift_id,carcass_id,stage,expected_weight,actual_weight,diff').in('shift_id', sids)).data || [] : [];
+  // اليوم مؤكد لما اللي بعده يوزن ويستلم
+  const lastOf = S.branches.map(b => shs.filter(s => s.branch_id === b.id).pop()).filter(Boolean);
+  const open = shs.some(s => s.status === 'open'), sure = !open && lastOf.length && (day < addDays(todayR(), -1) || lastOf.every(s => nxt.some(n => n.prev_shift_id === s.id && n.received_at)));
+  const dOf = (m) => m.kind === 'count_adj' && !isMergeAdj(m) ? (X.shifts.get(X.grp(m)) || {}).business_day || m.day : m.day;
+
+  // كل ذبيحة: كان فيها كام، خرج منها كام، المفروض كام، والموجود كام
+  const ids = [...new Set(cnt.filter(c => Number(c.expected_weight) > 0.05 || Number(c.actual_weight) > 0.05).map(c => c.carcass_id)
+    .concat(G.mv.filter(m => m.day === day && m.carcass_id && m.in_weight !== false).map(m => m.carcass_id), X.nets.filter(e => (X.shifts.get(e.g) || {}).business_day === day).map(e => e.id)))];
+  const info = [], all = [];
+  for (let i = 0; i < ids.length; i += 60){
+    const part = ids.slice(i, i + 60);
+    info.push(...((await sb.from('v_carcass_stock').select('*').in('id', part)).data || []));
+    all.push(...await fetchAll(() => sb.from('v_movements').select('id,carcass_id,shift_id,kind,weight,in_weight,note,day,is_head').in('carcass_id', part).eq('status', 'active').order('id')));
+  }
+  const R = info.map(c => {
+    const ms = all.filter(m => m.carcass_id === c.id).map(m => Object.assign(m, {d: dOf(m)})), W = ms.filter(m => m.in_weight !== false);
+    const rec = bdayOf(c.received_at), D = W.filter(m => m.d === day), kk = (f) => sumBy(D.filter(f), m => m.weight);
+    const start = rec < day ? Number(c.original_weight) - sumBy(W.filter(m => m.d < day), m => m.weight) : 0;
+    const o = {c, start, came: rec === day ? Number(c.original_weight) : 0, sold: kk(m => m.kind === 'meat_sale'), cut: kk(m => ['offcut', 'sweets'].includes(m.kind)), out: kk(m => m.kind === 'transfer_out'),
+      merge: kk(m => m.kind === 'count_adj' && isMergeAdj(m)), closing: kk(m => m.kind === 'closing_adj'), diff: -kk(m => m.kind === 'count_adj' && !isMergeAdj(m))};
+    const z = (v) => Math.abs(v) < 0.005 ? 0 : v; o.start = z(o.start); o.exp = z(start + o.came - o.sold - o.cut - o.out - o.merge - o.closing); o.act = z(o.exp + o.diff);
+    const nets = X.nets.filter(e => e.id === c.id && e.pool === 'c' && (X.shifts.get(e.g) || {}).business_day === day);
+    o.flip = sumBy(nets, e => e.flip);
+    o.sw = X.pairs.filter(p => !p.merge && (p.from === c.id || p.to === c.id) && (X.shifts.get(p.shift_id) || {}).business_day === day);
+    // عجل بالرأس والرأس ما اتسجلتش، ونقص مرة واحدة
+    o.head = c.with_head && c.kind === 'calf' && o.diff <= -5 && !ms.some(m => m.is_head && m.d <= day);
+    return o;
+  }).filter(o => o.start > 0.05 || o.came || Math.abs(o.diff) > 0.004 || o.sold > 0);
+  const bad = R.filter(o => Math.abs(o.diff) >= GT).sort((a, b) => a.diff - b.diff), good = R.filter(o => Math.abs(o.diff) < GT), many = new Set(R.map(o => o.c.branch_id)).size > 1;
+  const notes = (o) => [o.head ? ['bad', 'يمكن الرأس: العجل ده بالرأس وماتسجلتش'] : null, o.flip >= 0.3 ? ['info', 'منها ' + fmt(o.flip, 1) + ' غلطة عدّ واتصلحت'] : null,
+    ...o.sw.map(p => ['info', p.from === o.c.id ? fmt(p.kg, 1) + ' اتسجلوا على ' + p.toCode : fmt(p.kg, 1) + ' جايين من ' + p.fromCode])].filter(Boolean);
+  const dTxt = (v) => Math.abs(v) < 0.005 ? '✔' : (v < 0 ? '−' : '+') + fmt(Math.abs(v), 2);
+  const detail = (o) => modal(o.c.code, h('div', {},
+    kv('كان في أول اليوم', kg(o.start)), o.came ? kv('دخل النهارده', kg(o.came)) : null, kv('− لحم اتباع', kg(o.sold)), o.cut ? kv('− تشفية وحلويات من جوه الوزن', kg(o.cut)) : null,
+    o.out ? kv('− اتحوّل', kg(o.out)) : null, Math.abs(o.merge) > 0.004 ? kv('دمج مع كارت تاني', kg(-o.merge)) : null, Math.abs(o.closing) > 0.004 ? kv('تسوية إقفال', kg(-o.closing)) : null,
+    h('div', {class:'sl tot'}, h('span', {}, 'المفروض'), h('span', {class:'n'}, kg(o.exp))), kv('الموجود على الميزان', kg(o.act)),
+    h('div', {class:'sl tot'}, h('span', {}, 'الفرق'), h('span', {class:'n ' + (o.diff <= -GT ? 'diffn' : o.diff >= GT ? 'diffp' : '')}, Math.abs(o.diff) < GT ? 'مظبوط' : (o.diff < 0 ? 'ناقص ' : 'زيادة ') + kg(Math.abs(o.diff)))),
+    notes(o).map(([lv, t]) => h('div', {class:'alert small ' + lv, style:'margin:8px 0 0'}, t))),
+    [{label:'إغلاق', value:null, cls:'sec'}, {label:'افتح الذبيحة', value:'go'}]).then(v => v === 'go' && go('carcass/' + o.c.id));
+  const row = (o) => h('div', {class:'gr', onclick: () => detail(o)}, h('i', {class:'rb', 'data-c': o.c.color || null}),
+    h('div', {class:'gn'}, h('b', {}, o.c.code), many ? h('small', {}, bName(o.c.branch_id).replace('ملحمة ', '')) : null),
+    h('span', {}, fmt(o.exp, 2)), h('span', {}, fmt(o.act, 2)), h('b', {class: o.diff <= -GT ? 'diffn' : o.diff >= GT ? 'diffp' : 'mok'}, dTxt(o.diff)), notes(o).length ? h('div', {class:'gnt'}, notes(o).map(([lv, t]) => h('span', {class:'tag ' + lv}, t))) : null);
+  const head = h('div', {class:'gr gh'}, h('i'), h('div', {class:'gn'}, 'الذبيحة'), h('span', {}, 'المفروض'), h('span', {}, 'الموجود'), h('span', {}, 'الفرق'));
+
+  // كل وردية: ناقص كام، وهل اتوزنت فعلاً
+  const shRow = (s) => {
+    const r = G.sh.find(x => x.sid === s.id), cc = cnt.filter(c => c.shift_id === s.id && c.stage === 'close' && Number(c.expected_weight) > 0.5);
+    const same = cc.length >= 3 && cc.every(c => Math.abs(Number(c.diff)) < 0.005), noCount = s.status === 'closed' && !s.received_at;
+    const k = r ? r.realKg : 0;
+    return h('div', {class:'it ses ' + shTone(s), onclick: () => go('sheet?s=' + s.id)}, h('span', {class:'lic'}, shIcon(s)),
+      h('div', {class:'grow'}, h('b', {}, shiftWho(s)), h('div', {class:'small muted'}, shiftLabel(s) + (SC ? '' : '، ' + bName(s.branch_id).replace('ملحمة ', ''))),
+        noCount ? h('div', {class:'small', style:'color:var(--bad)'}, 'الوردية دي ماتستلمتش ولا اتوزنت') : same ? h('div', {class:'small', style:'color:var(--warn)'}, 'كل الأوزان طالعة زي المفروض بالظبط. اتأكد إنها اتوزنت') : null),
+      s.status === 'open' ? h('span', {class:'tag warn'}, 'لسه شغالة') : h('span', {}, h('b', {class: k >= 0.5 ? 'diffn' : 'mok'}, k < 0.05 ? 'مظبوط' : '−' + fmt(k, 1) + ' كجم'), r && r.realV > 0.5 ? h('div', {class:'small muted'}, '≈ ' + fmt(r.realV, 0) + ' ر.س') : null));
+  };
+  const st = !shs.length ? 'مفيش ورديات في اليوم ده' : open ? 'الوردية لسه شغالة. الرقم بيكمل بعد القفل' : sure ? '✔ مؤكد: الوردية اللي بعدها وزنت واستلمت' : 'مبدئي: هيتأكد لما الوردية اللي بعدها توزن وتستلم';
+  const parts = [['غلطة عدّ واتصلحت', T.flipped], ['متسجل على عجل تاني', T.swapped], ['اتغطى من زيادة الدرج', T.covKg]].filter(x => x[1] >= 0.05);
+  // أيام التجربة ماتبوظش مقياس الرسم
+  const dim = (d) => isTrialDay(d) && !isTrialDay(day), max = Math.max(1, ...Object.entries(G.days).filter(([d]) => !dim(d)).map(([, v]) => v.realKg)), cls = gardCls(T.realKg);
+  const share = () => shareImage(h('div', {class:'rep'},
+    h('div', {class:'hd'}, h('h1', {}, 'فرق الجرد'), h('p', {}, scopeName(SC) + '، ' + dOnly(day + 'T12:00:00+03:00'))),
+    h('div', {class:'bd'}, h('div', {class:'big'}, h('span', {}, T.realKg < 0.05 ? 'النتيجة' : 'ناقص فعلاً'), h('b', {}, T.realKg < 0.05 ? 'مظبوط' : kg(Math.round(T.realKg * 10) / 10))),
+      h('table', {}, h('tr', {}, ['الذبيحة', 'المفروض', 'الموجود', 'الفرق'].map(x => h('th', {}, x))),
+        bad.concat(good).map(o => h('tr', {}, h('td', {}, o.c.code), h('td', {class:'n'}, fmt(o.exp, 2)), h('td', {class:'n'}, fmt(o.act, 2)), h('td', {class:'n', style:'font-weight:700;color:' + (o.diff <= -GT ? '#b51f29' : o.diff >= GT ? '#116a43' : '#6d615c')}, dTxt(o.diff))))),
+      h('div', {class:'ft'}, st))), 'فرق الجرد ' + day + '.png');
+  fill($main(),
+    h('div', {class:'row', style:'margin-bottom:10px'}, h('h2', {class:'grow', style:'margin:0;white-space:nowrap'}, 'فرق الجرد'), dayNav(day, pick)),
+    seg(scopeOpts(), SC, v => { S.scope = v; sessionStorage.setItem('scope', v); viewGard(_, new URLSearchParams({d: day})); }),
+    trialNote(day),
+    h('div', {class:'card gard ' + (shs.length ? cls : '')},
+      h('div', {class:'gv'}, shs.length ? gardTxt(T.realKg) : '—'),
+      shs.length && T.realKg >= 0.05 ? h('div', {class:'gs'}, '≈ ' + fmt(T.realV, 0) + ' ر.س' + (T.sold > 1 ? '، ' + pct(100 * T.realKg / T.sold) + ' من وزن البيع' : '')) : null,
+      h('div', {class:'gt'}, st),
+      parts.length && T.short >= 0.05 ? h('div', {class:'gp'}, h('div', {}, h('span', {}, 'العجز كله'), h('b', {}, kg(Math.round(T.short * 10) / 10))), parts.map(([l, v]) => h('div', {}, h('span', {}, '− ' + l), h('b', {}, fmt(v, 1)))),
+        h('div', {class:'e'}, h('span', {}, '= ناقص فعلاً'), h('b', {}, kg(Math.round(T.realKg * 10) / 10)))) : null),
+    h('div', {class:'card'}, h('b', {}, 'آخر 7 أيام (كجم ناقص)'),
+      h('div', {class:'wk gw'}, Object.entries(G.days).map(([d, v]) => h('button', {type:'button', class: d === day ? 'on' : '', onclick: () => d !== day && pick(d)},
+        h('div', {class:'c'}, h('em', {}, v.sold ? fmt(v.realKg, 1) : ''), h('i', {class: v.sold ? gardCls(v.realKg) : '', style:'height:' + Math.min(50, Math.max(3, Math.round(50 * v.realKg / max))) + 'px' + (dim(d) ? ';opacity:.35' : '')})),
+        new Date(d + 'T12:00:00+03:00').toLocaleDateString(LOC, {timeZone:'Asia/Riyadh', weekday:'short'}))))),
+    h('h3', {}, 'الفرق في كل ذبيحة'),
+    h('div', {class:'card gtb'}, bad.length || good.length ? [head, bad.length ? bad.map(row) : h('div', {class:'empty', style:'padding:14px'}, 'كل الذبائح مظبوطة'),
+      good.length ? h('details', {class:'gd'}, h('summary', {}, fmt(good.length, 0) + ' مظبوطين (فرق أقل من 100 جرام)'), good.map(row)) : null] : h('div', {class:'empty'}, 'مفيش جرد في اليوم ده')),
+    shs.length ? [h('h3', {}, 'مين كان ماسك'), h('div', {class:'card list'}, shs.map(shRow))] : null,
+    bad.length || good.length ? h('button', {class:'btn block', onclick: share}, '📸 ابعت الجدول صورة') : null,
+    h('p', {class:'small muted'}, 'اليوم بيتحسب من استلام الصبح لحد استلام الصبح اللي بعده، فلو حد كتب وزن غلط بالليل واتصلح الصبح مش هيظهر عجز. دوس على أي ذبيحة تشوف حسبتها.'));
+}
+// سطر فرق الجرد في اللوحة
+async function gardCard(box, day, SC){
+  const G = await gardDays(day, SC), T = G.T; if (!T.sold && T.short < 0.05) return fill(box);
+  fill(box, h('div', {class:'card gl ' + gardCls(T.realKg), onclick: () => go('gard?d=' + day)}, h('span', {class:'lic'}, '⚖️'),
+    h('div', {class:'grow'}, h('b', {}, 'فرق الجرد'), h('div', {class:'small muted'}, 'دوس تشوف كل ذبيحة')),
+    h('div', {style:'text-align:left'}, h('b', {class:'gx'}, gardTxt(T.realKg)), T.realV > 0.5 ? h('div', {class:'small muted'}, '≈ ' + fmt(T.realV, 0) + ' ر.س') : null), h('span', {class:'muted'}, '‹')));
+}
+
 /* ---------- أسباب الربح والخسارة ونقطة التعادل ---------- */
 async function runWhy(out, from, to, SC){
   const mv = await fetchMovements(from, to, SC);
@@ -2467,8 +2615,8 @@ async function route(){
              receive:viewReceive, day:viewDay, transfers:viewTransfers, more:viewMore, dash:viewDash, reports:viewReports, alerts:viewAlerts,
              audit:viewAudit, settings:viewSettings, account:viewAccount, sheet:viewSheet,
              customers:viewCustomers, customer:viewCustomer, fixed:viewFixed,
-             cdetail:viewCarcassDetails, daftra:viewDaftra, calc:viewCalc, locked:viewBlocked, exceptions:viewExceptions, unknown:viewUnknown, unsold:viewUnsold};
-  const mgrOnly = ['dash','reports','alerts','audit','settings','customers','customer','fixed','cdetail','daftra','exceptions','unknown','unsold','calc'];
+             cdetail:viewCarcassDetails, daftra:viewDaftra, calc:viewCalc, gard:viewGard, locked:viewBlocked, exceptions:viewExceptions, unknown:viewUnknown, unsold:viewUnsold};
+  const mgrOnly = ['dash','reports','alerts','audit','settings','customers','customer','fixed','cdetail','daftra','exceptions','unknown','unsold','calc','gard'];
   let fn = (mgrOnly.includes(view) && !isMgr()) ? viewStock : (V[view] || viewStock);
   if (shiftBlocked() && ['sale', 'extra', 'receive', 'handover', 'shift'].includes(view)) fn = viewBlocked;
   try { await fn(id, q); } catch (e) { fail(e); fill($main(), h('div', {class:'empty'}, errMsg(e))); }
@@ -4098,13 +4246,14 @@ function viewMore(){
     h('div', {class:'card list'},
       item('▶️', 'ابدأ ورديتي', 'receive'),
       item('⏹', 'اقفل ورديتي', 'handover'),
+      isMgr() ? item('⚖️', 'فرق الجرد اليومي', 'gard') : null,
       isMgr() ? item('🔁', 'الجلسات (كل الورديات)', 'reports?r=sess') : null,
       item('🚚', 'التحويلات', 'transfers'),
       item('🐂', 'إضافة ذبيحة', 'add'),
       isMgr() ? item('📒', 'العملاء الآجل', 'customers') : null,
       isMgr() ? item('🧮', 'المصاريف الثابتة', 'fixed') : null,
       isMgr() ? item('📈', 'التقارير', 'reports') : null,
-      isMgr() ? item('⚖️', 'حاسبة شراء الذبيحة', 'calc') : null,
+      isMgr() ? item('💰', 'حاسبة شراء الذبيحة', 'calc') : null,
       isMgr() ? item('🔔', 'الإشعارات', 'alerts', S.unread ? h('span', {class:'tag bad'}, S.unread) : null) : null,
       isMgr() ? item('⚙️', 'المستخدمين والمنتجات والنسخ الاحتياطي', 'settings') : null,
       item('👤', 'حسابي وكلمة السر', 'account')),
@@ -4508,8 +4657,6 @@ async function viewDash(_, q){
     const freeSweets = mv.filter(m => m.kind === 'sweets' && m.is_free).reduce((s, m) => s + Number(m.weight), 0);
     const soldSweets = A.sweets_kg - freeSweets;
     const [sumEl, closeEl] = await Promise.all([daySummary(day, SC, mv), closingStatus(day, SC)]);
-    let splitEl = null;
-    try { splitEl = shortSplitCard(shortSplit(mv, await swapsForDays(day, day, SC))); } catch (e) { console.warn('split', e); }
     const gp = gross(A), npDay = gp - opex - fixedAmt;
     const hero = h('div', {class:'card hero ' + (gp >= 0 ? 'pos' : 'neg'), onclick: () => { const t = [...$main().querySelectorAll('h3')].find(x => x.textContent === 'الأرباح'); if (t) t.scrollIntoView({behavior:'smooth'}); }},
       h('div', {class:'hl'}, h('span', {style:'font-weight:700'}, 'مجمل ربح ' + (day === todayR() ? 'النهارده' : 'اليوم')), A.revenue ? h('span', {class:'tag ' + (gp >= 0 ? 'ok' : 'bad')}, 'هامش ' + pct(100 * gp / A.revenue)) : null),
@@ -4535,15 +4682,16 @@ async function viewDash(_, q){
       oldOff.length ? ['warn', 'في قايمة الخوارج من أكتر من ' + (S.settings.offcut_alert_days || 7) + ' أيام: ' + oldOff.map(o => o.product_name + ' ' + (o.carcass_code || '') + ' (' + o.age_days + ' يوم)').join('، '), () => go('sale?t=sweets')] : null,
       dayRets ? ['info', 'مرتجعات اليوم: ' + sar(dayRets), () => go('alerts')] : null
     ].filter(Boolean);
-    const trendBox = h('div');
+    const trendBox = h('div'), gardBox = h('div');
     dayTrend(trendBox, day, SC, pickDay, stock).catch(e => console.warn('trend', e));
+    gardCard(gardBox, day, SC).catch(e => console.warn('gard', e));
     fill($main(), 
       seg(scopeOpts(), SC, v => { S.scope = v; sessionStorage.setItem('scope', v); loading(); draw(); }),
       fromRep ? h('button', {class:'btn sm sec', style:'margin-bottom:8px', onclick: () => go('reports')}, '→ التقارير') : null,
       h('div', {class:'row', style:'margin-bottom:10px'}, h('h2', {class:'grow', style:'margin:0'}, fromRep ? 'التقرير اليومي' : 'لوحة التحكم'),
         dayNav(day, pickDay)),
       isTrialDay(day) ? h('div', {class:'alert warn'}, '🧪 اليوم ده من فترة التجربة (قبل ', glTxt(), ') — الأرقام مش للاعتماد.') : null,
-      hero, trendBox, sumEl, closeEl,
+      hero, gardBox, trendBox, sumEl, closeEl,
       attention(att),
       h('button', {class:'btn block', style:'margin-bottom:12px', onclick: () => shareReport({mv, prof, diffs: diffList, day, ent, fixedAmt})}, '📸 صورة تقرير اليوم — ابعتها'),
       liveBoard(mv, day, SC),
@@ -4587,7 +4735,6 @@ async function viewDash(_, q){
       closedL.length ? h('div', {}, h('h3', {}, 'ذبائح انتهت اليوم'), h('div', {class:'card list'}, closedL.map(c =>
         h('div', {class:'it', onclick: () => go('carcass/' + c.id)}, h('div', {class:'grow'}, h('b', {}, c.code), ' ', KIND[c.kind], h('div', {class:'small muted'}, c.days_on_sale + ' يوم · عائد ' + pct(c.roi_pct) + (c.est_yield != null ? ' · لحم ' + yPct(c.actual_yield) + ' (متوقع ' + yPct(c.est_yield) + ')' : ''))),
           h('b', {class: c.final_profit < 0 ? 'diffn' : 'diffp'}, sar(c.final_profit)))))) : null,
-      splitEl,
       diffList.length ? h('div', {}, h('h3', {}, 'فروقات الجرد اليوم'), h('div', {class:'card list'}, diffList.map(x => {
         const c = S.stock.find(y => y.id === x.carcass_id);
         return h('div', {class:'it', onclick: () => go('carcass/' + x.carcass_id)}, h('div', {class:'grow'}, h('b', {}, c ? c.code : '#' + x.carcass_id),
@@ -5431,7 +5578,8 @@ const REPORTS = [
   ['tr', '🚚', 'التحويلات', 'اللي اتحوّل بين الملحمتين بقيمته']
 ];
 const REPORT_LINKS = [
-  ['calc', '⚖️', 'حاسبة شراء الذبيحة', 'اكتب الوزن والسعر تعرف هتكسب كام، وأقصى سعر تشتري بيه'],
+  ['gard', '⚖️', 'فرق الجرد اليومي', 'كل ذبيحة المفروض كام والموجود كام، ومين كان ماسك'],
+  ['calc', '💰', 'حاسبة شراء الذبيحة', 'اكتب الوزن والسعر تعرف هتكسب كام، وأقصى سعر تشتري بيه'],
   ['unsold', '🦴', 'الخوارج اللي ما اتباعتش', 'اللي اتطلع من غير بيع (تشفية دهون وعظام)، واللي اتشطب، واللي لسه مستني في القايمة'],
   ['unknown', '🤷', 'عجول معرفش', 'البيع اللي اتسجل من غير ما يتعرف العجل — وزّعه على العجول'],
   ['customers', '📒', 'العملاء الآجل', 'الأرصدة وكشف حساب كل عميل'],
