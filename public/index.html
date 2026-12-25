@@ -102,6 +102,9 @@ input.num{font-size:22px;font-weight:700;text-align:center;direction:ltr}
 .chip{transition:transform .12s}.chip:active,.kp button:active,.pay3 button:active,.lk2 button:active{transform:scale(.96)}
 .chip.on small{color:#d9cdc7}
 .chip.neg small{color:var(--bad)}
+.orig{display:block;font-size:11.5px;font-weight:500;color:var(--muted);opacity:.85;line-height:1.35;margin-top:1px;letter-spacing:0}
+.chip small.orig{font-size:10.5px;font-weight:500;opacity:.8}.chip.on small.orig{color:#d9cdc7}
+.orig.in{display:inline;margin-inline-start:6px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .grid2>*,.grid3>*{min-width:0}
@@ -474,7 +477,7 @@ const CONFIG = {
 /* ===================== أدوات عامة ===================== */
 const $app = document.getElementById('app');
 /* ===================== v14: أيقونات واحدة في البرنامج كله (Lucide، رخصة ISC) ===================== */
-const APP_V = 17;
+const APP_V = 18;
 const ICON = {"arrow-down-right":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","arrow-left-right":"<path d=\"M8 3 4 7l4 4\"/><path d=\"M4 7h16\"/><path d=\"m16 21 4-4-4-4\"/><path d=\"M20 17H4\"/>","badge-check":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>","banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","beef":"<path d=\"M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3\"/><path d=\"m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5\"/><circle cx=\"12.5\" cy=\"8.5\" r=\"2.5\"/>","bell":"<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/><path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>","bone":"<path d=\"M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z\"/>","calculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","calendar-clock":"<path d=\"M16 2v3\"/><path d=\"M17 15.5v1.7l1 .625\"/><path d=\"M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935\"/><path d=\"M3 9h9.873\"/><path d=\"M8 2v3\"/><circle cx=\"17\" cy=\"17\" r=\"5\"/>","calendar-days":"<path d=\"M8 2v3\"/><path d=\"M16 2v3\"/><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M8 13h.01\"/><path d=\"M12 13h.01\"/><path d=\"M16 13h.01\"/><path d=\"M8 17h.01\"/><path d=\"M12 17h.01\"/><path d=\"M16 17h.01\"/>","camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","chevron-left":"<path d=\"m15 18-6-6 6-6\"/>","chevron-right":"<path d=\"m9 18 6-6-6-6\"/>","circle-check":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m16 9-5.5 5.5L8 12\"/>","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\"/><path d=\"M12 17h.01\"/>","circle-plus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","clipboard-list":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","credit-card":"<rect width=\"20\" height=\"14\" x=\"2\" y=\"5\" rx=\"2\"/><line x1=\"2\" x2=\"22\" y1=\"10\" y2=\"10\"/><path d=\"M6 14h2\"/>","delete":"<path d=\"M10 5a2 2 0 0 0-1.344.519l-6.328 5.74a1 1 0 0 0 0 1.481l6.328 5.741A2 2 0 0 0 10 19h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2z\"/><path d=\"m12 9 6 6\"/><path d=\"m18 9-6 6\"/>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\"/><path d=\"M6.453 15h11.094\"/><path d=\"M8.5 2h7\"/>","hash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","history":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","log-out":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","notebook-text":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M9.5 8h5\"/><path d=\"M9.5 12H16\"/><path d=\"M9.5 16H14\"/>","package-open":"<path d=\"M12 22v-9\"/><path d=\"M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.66 1.66 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z\"/><path d=\"M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13\"/><path d=\"M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.64 1.64 0 0 0 1.63 0z\"/>","palette":"<path d=\"M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z\"/><circle cx=\"13.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"17.5\" cy=\"10.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"6.5\" cy=\"12.5\" r=\".5\" fill=\"currentColor\"/><circle cx=\"8.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","percent":"<line x1=\"19\" x2=\"5\" y1=\"5\" y2=\"19\"/><circle cx=\"6.5\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"17.5\" r=\"2.5\"/>","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","receipt-text":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","refresh-cw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","repeat-2":"<path d=\"m2 9 3-3 3 3\"/><path d=\"M13 18H7a2 2 0 0 1-2-2V6\"/><path d=\"m22 15-3 3-3-3\"/><path d=\"M11 6h6a2 2 0 0 1 2 2v10\"/>","scale":"<path d=\"M12 3v18\"/><path d=\"m19 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1\"/><path d=\"m5 8 3 8a5 5 0 0 1-6 0zV7\"/><path d=\"M7 21h10\"/>","scissors":"<circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M8.12 8.12 12 12\"/><path d=\"M20 4 8.12 15.88\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M14.8 14.8 20 20\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","shopping-basket":"<path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","siren":"<path d=\"M7 18v-6a5 5 0 1 1 10 0v6\"/><path d=\"M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z\"/><path d=\"M21 12h1\"/><path d=\"M18.5 4.5 18 5\"/><path d=\"M2 12h1\"/><path d=\"M12 2v1\"/><path d=\"m4.929 4.929.707.707\"/><path d=\"M12 12v6\"/>","split":"<path d=\"M16 3h5v5\"/><path d=\"M8 3H3v5\"/><path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\"/><path d=\"m15 9 6-6\"/>","square-stop":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/>","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z\"/>","star-off":"<path d=\"m10.344 4.688 1.181-2.393a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.237 3.152\"/><path d=\"m17.945 17.945.43 2.505a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a8 8 0 0 0 .4-.099\"/><path d=\"m2 2 20 20\"/>","store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","tag":"<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>","tags":"<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/><path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/><circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trending-up":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","undo-2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11\"/>","user-round":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","users-round":"<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>","weight":"<circle cx=\"12\" cy=\"5\" r=\"3\"/><path d=\"M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z\"/>","wrench":"<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>"};
 const EMO = {"✔":"check","⚠":"triangle-alert","▶":"play","💵":"banknote","💳":"credit-card","📒":"notebook-text","🦴":"bone","🧾":"receipt-text","⏹":"lock","🤷":"circle-help","✅":"badge-check","🧪":"flask-conical","🥩":"beef","✏":"pencil","🫀":"heart","⇄":"arrow-left-right","🔒":"lock","↩":"undo-2","🛠":"wrench","📄":"file-text","🔢":"hash","⏳":"hourglass","🔔":"bell","👌":"circle-check","📋":"clipboard-list","🔀":"shuffle","⚖":"scale","📸":"camera","🧮":"calculator","📈":"trending-up","📅":"calendar-days","✂":"scissors","🐂":"ox","🐄":"cow","⛔":"ban","💡":"lightbulb","📊":"chart-column","🏪":"store","＋":"plus","✕":"x","🧺":"shopping-basket","➕":"circle-plus","⚙":"settings","👤":"user-round","🖨":"printer","💰":"coins","🎨":"palette","🔍":"search","🔁":"repeat-2","🕓":"history","🚨":"siren","☰":"menu","⌫":"delete","🚚":"truck","🐑":"ewe","☀":"sun","🌙":"moon"};
 const EMO_RE = new RegExp('(' + Object.keys(EMO).join('|') + ')\\uFE0F?', 'u');
@@ -601,6 +604,8 @@ function loading(){ fill($main(), h('div', {class:'empty'}, h('span', {class:'sp
 const blindW = () => !isMgr() && S.settings.blind_count === true;
 const remTxt = (c, d = 1) => !blindW() ? fmt(c.remaining_kg, d) + ' كجم'
   : Number(c.remaining_kg) <= 0.05 ? 'خلص' : Number(c.remaining_kg) < Math.max(2, 0.08 * Number(c.original_weight || 0)) ? 'قرّب يخلص' : 'موجود';
+// الاسم الأصلي للذبيحة لو اتغيّر: بيفضل مكتوب صغير تحت الاسم الجديد
+const origLine = (c) => c && c.orig_code && c.orig_code !== c.code ? h('div', {class:'orig', title:'الاسم الأصلي'}, 'الأصلي: ' + c.orig_code) : null;
 function remainClass(r, o){ if (r <= 0) return 'b'; if (r / o < 0.15) return 'w'; return ''; }
 
 /* ===================== الحالة ===================== */
@@ -2646,7 +2651,7 @@ function carcassCard(c){
   return h('div', {class:'card cc', 'data-c': c.color || null, style:'cursor:pointer', onclick: () => go('carcass/' + c.id)},
     h('div', {class:'row'},
       h('div', {class:'grow'},
-        h('div', {class:'code'}, cMark(c), c.code),
+        h('div', {class:'code'}, cMark(c), c.code), origLine(c),
         h('div', {class:'small muted'}, c.kind === 'sheep' ? '🐑 ' : '🐂 ', kindLabel(c), S.branch ? '' : ' في ' + bName(c.branch_id), c.status === 'closed' ? '، خلصت ' + dOnly(c.closed_at) : age === 0 ? '، دخلت النهارده' : age === 1 ? '، من امبارح' : '، من ' + age + ' يوم')),
       h('div', {style:'text-align:left'},
         bl ? h('b', {}, remTxt(c)) : h('div', {class:'big', style: c.remaining_kg <= 0 ? 'color:var(--bad)' : ''}, fmt(c.remaining_kg, 2)),
@@ -2666,7 +2671,7 @@ async function viewStock(){
   const draw = () => {
     let rows = S.stock.filter(c => (!S.branch || c.branch_id === S.branch) && (showClosed ? c.status === 'closed' : c.status === 'active'));
     if (kind) rows = rows.filter(c => c.kind === kind);
-    if (q) rows = rows.filter(c => c.code.includes(q) || c.code.replace(/\D/g, '').replace(/^0+/, '') === q.replace(/^0+/, ''));
+    if (q) rows = rows.filter(c => c.code.includes(q) || (c.orig_code || '').includes(q) || c.code.replace(/\D/g, '').replace(/^0+/, '') === q.replace(/^0+/, ''));
     const totalKg = rows.reduce((s, c) => s + Math.max(0, Number(c.remaining_kg)), 0);
     fill(list, 
       h('div', {class:'small muted', style:'margin:0 4px 8px'}, rows.length, ' ذبيحة', showClosed || blindW() ? '' : ' فيها ' + kg(totalKg)),
@@ -2788,6 +2793,10 @@ async function viewCarcass(id){
     h('button', {class:'btn sec', onclick: () => go('sale?t=sweets&c=' + id)}, '🫀 حلويات'),
     h('button', {class:'btn sec', onclick: () => go('transfers?c=' + id)}, '⇄ تحويل'));
 
+  const staffRow = isMgr() || !canAct ? null : h('div', {class:'grid2', style:'margin-top:10px'},
+    h('button', {class:'btn sec', onclick: () => renameCarcass(c)}, '✏️ تغيير الاسم'),
+    closed ? null : h('button', {class:'btn ok', onclick: () => closeCarcass(c, null)}, '✅ ' + (c.kind === 'sheep' ? 'خلصت؟ إنهاء' : 'العجل خلص؟ إنهاء')));
+
   const swapBox = h('div');
   if (isMgr()) swapBlock(c, swapBox);
   const mgrBlock = !isMgr() ? null : h('div', {},
@@ -2830,7 +2839,7 @@ async function viewCarcass(id){
     h('div', {class:'card'},
       h('div', {class:'row'},
         h('div', {class:'grow'},
-          h('div', {class:'code', style:'font-size:24px'}, cMark(c), c.code, goLive() && (c.received_at || '') < dayStart(goLive()) ? trialTag() : null),
+          h('div', {class:'code', style:'font-size:24px'}, cMark(c), c.code, goLive() && (c.received_at || '') < dayStart(goLive()) ? trialTag() : null), origLine(c),
           h('div', {class:'muted small'}, kindLabel(c), ' · ', bName(c.branch_id), c.origin_branch_id !== c.branch_id ? ' (أصلها ' + bName(c.origin_branch_id) + ')' : '', c.with_head ? ' · بالرأس' : ' · من غير رأس'),
           c.parent_id ? h('div', {class:'small', style:'margin-top:4px'}, h('span', {class:'tag info', style:'cursor:pointer', onclick: () => go('carcass/' + c.parent_id)}, '⇄ جزء من ' + (c.parent_code || ''))) : null,
           Number(c.pending_offcuts) ? h('div', {style:'margin-top:4px'}, h('span', {class:'tag warn', style:'cursor:pointer', onclick: () => go('sale?t=sweets')}, '🦴 في قايمة الخوارج: ' + c.pending_offcuts)) : null),
@@ -2854,6 +2863,7 @@ async function viewCarcass(id){
         closed ? kv('تاريخ الانتهاء', dt(c.closed_at)) : null,
         c.note ? kv('ملاحظات', c.note) : null)),
     actions,
+    staffRow,
     mgrBlock,
     h('h3', {}, 'سجل العمليات (' + mv.length + ')'),
     h('div', {class:'card list'}, mv.length ? mv.map(m => mvRow(m, () => viewCarcass(id))) : h('div', {class:'empty'}, 'مفيش عمليات')),
@@ -3042,7 +3052,7 @@ async function editCarcass(c){
   const colBox = colorPick(color, v => color = v, colUsed);
   const why = reasonField('إجباري لو غيّرت الوزن أو الرأس أو التاريخ');
   const tagIn = numInp({value: c.tag_no || '', placeholder:'من غير رقم', inputmode:'numeric'});
-  await modal('تعديل ' + c.code, h('div', {}, field('اسم الذبيحة', code), isMgr() ? field('لون الشريط (اختياري)', colBox) : null,
+  await modal('تعديل ' + c.code, h('div', {}, field('اسم الذبيحة', code), c.orig_code ? h('div', {class:'small muted', style:'margin:-6px 0 10px'}, 'الاسم الأصلي: ' + c.orig_code + ' (بيفضل مكتوب صغير تحت الاسم)') : null, isMgr() ? field('لون الشريط (اختياري)', colBox) : null,
     isMgr() ? field('رقم الذبيحة' + (idMode() === 'numbers' ? ' 🔢' : ' (اختياري)'), tagIn) : null, breedSel ? field('النوع', breedSel) : null, field('الوزن الأصلي', w),
     isMgr() ? field('اتوزن بالرأس؟', seg([[true, 'بالرأس'], [false, 'من غير رأس']], wh, v => wh = v)) : null, field('تاريخ الدخول', when), field('ملاحظات', note),
     field('السبب', why),
@@ -3096,7 +3106,7 @@ function carcassPicker(selected, onChange, kindFilter, allowClosed){
       rows.length ? h('div', {class:'chips'}, rows.map(c => h('button', {type:'button',
         class:'chip' + (c.id === selected ? ' on' : '') + (c.remaining_kg <= 0 ? ' neg' : ''),
         onclick: () => { selected = c.id; draw(); onChange(c); }},
-        cTagB(c), (pins.includes(c.id) ? '★ ' : '') + c.code, h('small', {}, remTxt(c) + (S.branch ? '' : ' · ' + bName(c.branch_id).replace('ملحمة ', ''))))))
+        cTagB(c), (pins.includes(c.id) ? '★ ' : '') + c.code, c.orig_code && c.orig_code !== c.code ? h('small', {class:'orig'}, c.orig_code) : null, h('small', {}, remTxt(c) + (S.branch ? '' : ' · ' + bName(c.branch_id).replace('ملحمة ', ''))))))
         : h('div', {class:'alert warn'}, 'مفيش ذبائح موجودة' + (S.branch ? ' في ' + bName(S.branch) : '')),
       cur ? h('div', {class:'row small muted', style:'margin-bottom:10px'},
         h('span', {class:'grow'}, KIND[cur.kind], ' · الأصلي ', kg(cur.original_weight), ' · المتبقي ', h('b', {style: cur.remaining_kg <= 0 ? 'color:var(--bad)' : 'color:var(--ink)'}, kg(cur.remaining_kg))),
@@ -3347,7 +3357,7 @@ async function viewSale(_, q){
     const has = (c) => Number(c.remaining_kg) > 0.05, all = active(), rows = all.filter(has).concat(all.filter(c => !has(c)));
     return h('div', {class:'chips calves', onpointerdown: () => { atStart = false; }, onwheel: () => { atStart = false; }},
       rows.map(c => h('button', {type:'button', 'data-c': c.color, class:'chip' + (cur && c.id === cur.id ? ' on' : '') + (has(c) ? '' : ' neg'), onclick: () => pickCalf(c)},
-        cTagB(c), c.code, h('small', {}, c.kind === 'sheep' ? '🐑 ' : '🐂 ', c.status === 'closed' ? 'منتهي' : tab === 'sweets' && !c.with_head ? 'من غير رأس' : remTxt(c)))),
+        cTagB(c), c.code, c.orig_code && c.orig_code !== c.code ? h('small', {class:'orig'}, c.orig_code) : null, h('small', {}, c.kind === 'sheep' ? '🐑 ' : '🐂 ', c.status === 'closed' ? 'منتهي' : tab === 'sweets' && !c.with_head ? 'من غير رأس' : remTxt(c)))),
       withUnknown ? h('button', {type:'button', class:'chip' + (cur && cur.unknown ? ' on' : ''), style:'border-style:dashed',
         onclick: () => { cur = UNKNOWN; drawAll(); }}, '🤷 معرفش', h('small', {}, 'مش عارف العجل')) : null,
       !rows.length && !withUnknown ? h('div', {class:'alert warn', style:'margin:0'}, 'مفيش ذبائح موجودة في ' + bName(BR)) : null);
@@ -4186,7 +4196,15 @@ async function viewTransfers(_, q){
     const c = S.stock.find(x => x.id === t.carcass_id) || {};
     const part = t.weight_requested != null;
     const used = usedColors(t.to_branch, t.carcass_id);
-    const nm = inp({value: part ? '' : (c.code || ''), placeholder: part ? 'سيبه فاضي = "' + (c.code || '') + ' — ' + bName(t.to_branch).replace('ملحمة ', '') + '"' : '', maxlength:30});
+    const autoName = (c.code || '').slice(0, 20) + ' — ' + bName(t.to_branch).replace('ملحمة ', '');
+    const nm = inp({value: part ? '' : (c.code || ''), placeholder: part ? autoName : '', maxlength:30});
+    const nmOrig = part ? (c.code || '') : (c.orig_code || c.code || '');
+    const nmHint = h('div', {class:'small muted', style:'margin:-4px 0 10px'});
+    const drawNm = () => { const v = nm.value.trim();
+      fill(nmHint, v && v !== (part ? '' : c.code) ? h('span', {}, 'هيظهر عندك: ', h('b', {}, v), h('span', {class:'orig in'}, 'الأصلي: ' + nmOrig))
+        : part ? 'سيبه فاضي ويتسمّى «' + autoName + '»، أو اكتب اسم من عندك.'
+        : 'تقدر تكتب اسم جديد، واسمه في ' + bName(t.from_branch) + ' هيفضل مكتوب صغير تحته.'); };
+    nm.oninput = drawNm; drawNm();
     let color = undefined;
     const warn = h('div');
     const drawWarn = () => fill(warn);
@@ -4197,13 +4215,14 @@ async function viewTransfers(_, q){
     const ok = await modal('استلام ' + (c.code || 'العجل') + ' من ' + bName(t.from_branch), h('div', {},
       h('p', {class:'small', style:'margin-top:0'}, part ? 'استلمت ' + kg(t.weight_requested) + '؟ هيتسجل عندك عجل جديد بالوزن ده، ويتخصم من ' + bName(t.from_branch) + '.'
         : 'استلمت العجل كله (' + kg(c.remaining_kg) + ')؟ هيتخصم من ' + bName(t.from_branch) + ' ويظهر عندك.'),
-      field('اسمه عندك (اختياري)', nm),
+      field('اسمه عندك', nm), nmHint,
       field('لون الشريط عندك (اختياري)', pick), warn,
       field('رقمه عندك' + (idMode() === 'numbers' ? ' 🔢' : ' (اختياري)'), tagIn),
       free.length ? h('div', {class:'small muted'}, 'ألوان مش مستخدمة عندك دلوقتي: ' + free.join('، ')) : null,
       h('p', {class:'small muted'}, 'في ' + bName(t.from_branch) + ' هيفضل مكتوب إنه اتحوّل باسمه القديم. الاسم واللون ما بيأثروش على التكلفة ولا الربح.')),
       [{label:'رجوع', value:null, cls:'sec'}, {label:'استلمت', cls:'ok', run: async () => {
         const code = nm.value.trim();
+        if (code && code !== c.code && S.stock.find(x => x.code === code)) { toast('الاسم ده مستخدم لذبيحة تانية', 'bad'); return false; }
         const tg = tagIn.value.trim() ? toNum(tagIn.value) : null;
         if (tg != null && !(Number.isInteger(tg) && tg > 0)) { toast('الرقم لازم يكون رقم صحيح', 'bad'); return false; }
         const dupT = tg != null && S.stock.find(x => x.status === 'active' && x.branch_id === t.to_branch && x.tag_no === tg && x.id !== t.carcass_id);
@@ -5193,7 +5212,8 @@ async function exportPdf(el, name){
 
 /* ===================== اعتماد الانتهاء (مع سؤال الرأس) ===================== */
 async function closeCarcass(c, pf){
-  if (!pf || pf.purchase_cost == null) return toast('أدخل سعر الشراء الأول', 'bad');
+  const mgr = isMgr(), bl = blindW();
+  const noCost = mgr && !c.parent_id && (!pf || pf.purchase_cost == null);
   const [{data: mv}, {data: offs}] = await Promise.all([
     sb.from('v_movements').select('id,kind,is_head,is_return,source_offcut_id').eq('carcass_id', c.id).eq('status', 'active').in('kind', ['offcut', 'sweets']),
     sb.from('v_offcut_list').select('*').eq('carcass_id', c.id).eq('offcut_state', 'pending')]);
@@ -5204,9 +5224,11 @@ async function closeCarcass(c, pf){
   const r = () => Number(c.remaining_kg) - (needHead && toNum(hw.value) > 0 ? toNum(hw.value) : 0);
   const msgBox = h('div');
   const drawMsg = () => { const x = Math.round(r() * 1000) / 1000;
+    if (bl) return fill(msgBox, h('div', {class:'alert info'}, 'لو ' + (c.kind === 'sheep' ? 'الذبيحة خلصت' : 'العجل خلص') + ' فعلاً دوس إنهاء. أي فرق في الوزن هيتسجل في تسوية الإقفال والمدير هيشوفه.'));
     fill(msgBox, h('div', {class:'alert ' + (x === 0 ? 'ok' : 'warn')}, x === 0 ? 'المتبقي صفر — الحسابات مطابقة.'
-      : x > 0 ? 'لسه متبقي ' + kg(x) + ' — هيتسجل في تسوية الإقفال (ده مكان الشحم والدهون والهالك).'
-      : 'المتبقي بالسالب ' + kg(x) + ' — هيتسجل كزيادة عند الإقفال. الأفضل تراجع العمليات الأول.')); };
+      : x > 0 ? (mgr ? 'لسه متبقي ' + kg(x) + ' — هيتسجل في تسوية الإقفال (ده مكان الشحم والدهون والهالك).'
+                     : 'المفروض لسه فاضل ' + kg(x) + '. لو خلص فعلاً، الفرق هيتسجل عجز في تسوية الإقفال والمدير هيعرف.')
+      : 'المتبقي بالسالب ' + kg(x) + ' — هيتسجل كزيادة عند الإقفال.' + (mgr ? ' الأفضل تراجع العمليات الأول.' : ''))); };
   hw.oninput = drawMsg; drawMsg();
   const doClose = async (withHead) => {
     if (withHead){
@@ -5215,18 +5237,41 @@ async function closeCarcass(c, pf){
       const {error: e1} = await sb.rpc('extract_offcut', {p_carcass: c.id, p_product: head.id, p_weight: v, p_note: null}); if (e1) throw e1;
     }
     const {error} = await sb.rpc('close_carcass', {p_id: c.id, p_note: note.value.trim() || null}); if (error) throw error;
-    toast('تم الاعتماد وصدر تقرير الربحية', 'ok'); await loadStock(); viewCarcass(c.id); return true;
+    toast(mgr ? 'تم الاعتماد وصدر تقرير الربحية' : '✔ ' + c.code + ' اتقفل', 'ok'); await loadStock(); viewCarcass(c.id); return true;
   };
-  await modal('اعتماد انتهاء ' + c.code, h('div', {},
+  await modal((mgr ? 'اعتماد انتهاء ' : 'إنهاء ') + c.code, h('div', {},
+    noCost ? h('div', {class:'alert info'}, 'سعر الشراء لسه ماتسجلش — هيتقفل عادي، والربح هيتحسب لما تسجل السعر.') : null,
     needHead ? h('div', {class:'alert warn'}, h('b', {}, 'العجل ده اتوزن بالرأس، والرأس لسه ما طلعتش خوارج.'), h('br'),
       'لو أنهيته كده، وزنها هيروح في تسوية الإقفال ومش هتظهر في قايمة الخوارج.') : null,
     needHead ? field('وزن الرأس (كجم)', hw) : null,
     msgBox,
     (offs || []).length ? h('div', {class:'alert info'}, 'في قايمة الخوارج من ', c.code, ': ', h('b', {}, offs.map(o => o.product_name).join('، ')),
       '. العجل هيتقفل دلوقتي، وربحه هيكمل لما الحاجات دي تتباع.') : null,
-    field('ملاحظة', note)),
+    field('ملاحظة', note),
+    mgr ? null : h('p', {class:'small muted', style:'margin-bottom:0'}, 'بعد الإنهاء مش هيظهر في بيع اللحم، والحلويات والخوارج بتتباع منه عادي. لو اتقفل بالغلط، المدير بس اللي يقدر يفتحه.')),
     needHead ? [{label:'إلغاء', value:null, cls:'sec'}, {label:'أنهي من غير الرأس', cls:'sec', run: () => doClose(false)}, {label:'طلّع الرأس وأنهي', cls:'ok', run: () => doClose(true)}]
-             : [{label:'إلغاء', value:null, cls:'sec'}, {label:'اعتماد', cls:'ok', run: () => doClose(false)}]);
+             : [{label:'إلغاء', value:null, cls:'sec'}, {label:mgr ? 'اعتماد' : 'إنهاء', cls:'ok', run: () => doClose(false)}]);
+}
+
+/* ===================== تغيير اسم الذبيحة (الكاشير أو المدير) ===================== */
+async function renameCarcass(c){
+  const orig = c.orig_code || c.code;
+  const nm = inp({value: c.code, maxlength:30});
+  const hint = h('div', {class:'small muted', style:'margin:-4px 0 10px'});
+  const drawHint = () => { const v = nm.value.trim();
+    fill(hint, !v || v === c.code ? 'اكتب الاسم الجديد.' : v === orig ? 'هيرجع لاسمه الأصلي.'
+      : h('span', {}, 'هيظهر كده: ', h('b', {}, v), h('span', {class:'orig in'}, 'الأصلي: ' + orig))); };
+  nm.oninput = drawHint; drawHint();
+  await modal('تغيير اسم ' + c.code, h('div', {}, field('الاسم الجديد', nm), hint,
+    h('p', {class:'small muted', style:'margin-bottom:0'}, 'الاسم الأصلي «' + orig + '» بيفضل مكتوب صغير تحت الاسم الجديد. الاسم ما بيأثرش على الوزن ولا الحسابات.')),
+    [{label:'إلغاء', value:null, cls:'sec'}, {label:'حفظ الاسم', cls:'ok', run: async () => {
+      const v = nm.value.trim();
+      if (!v) { toast('اكتب الاسم الجديد', 'bad'); return false; }
+      if (v === c.code) return true;
+      const dup = S.stock.find(x => x.code === v && x.id !== c.id);
+      if (dup) { toast('الاسم ده مستخدم لذبيحة تانية', 'bad'); return false; }
+      const {error} = await sb.rpc('rename_carcass', {p_id: c.id, p_name: v}); if (error) throw error;
+      toast('✔ الاسم بقى ' + v, 'ok'); await loadStock(); viewCarcass(c.id); return true; }}]);
 }
 
 /* ===================== التقارير: الجلسات ===================== */
@@ -5291,7 +5336,7 @@ async function viewCarcassDetails(id){
     Number(m.discount) && !m.is_return ? h('span', {class:'tag warn'}, 'خصم ' + fmt(m.discount)) : null, m.estimated ? h('span', {class:'tag'}, 'تقدير') : null];
   const body = h('div', {class:'cdet'},
     h('div', {class:'card'},
-      h('div', {class:'code', style:'font-size:22px'}, 'تفاصيل ', cName(c.kind, c.code)),
+      h('div', {class:'code', style:'font-size:22px'}, 'تفاصيل ', cName(c.kind, c.code)), origLine(c),
       h('div', {class:'small muted'}, bName(c.branch_id), ' · ', kindLabel(c), ' · ', kg(c.original_weight), c.with_head ? ' بالرأس' : ' من غير رأس', ' · ',
         dOnly(c.received_at), closed ? ' ← ' + dOnly(c.closed_at) : '', ' · ', h('span', {class:'tag ' + (closed ? '' : 'ok')}, closed ? 'منتهي' : 'موجود')),
       h('div', {class:'grid3', style:'margin-top:12px'}, kpi('لحم اتباع', kg(meatKg)), kpi('متوسط الكيلو', meatKg > 0 ? fmt((meatRev + meatDisc) / meatKg) : '—'), kpi('إيراد اللحم', sar(meatRev)))),
